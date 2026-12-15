@@ -235,7 +235,8 @@ new_iterator!(
 new_iterator!(
     /// An iterator of the IDs of the children of a given node, in insertion order.
     Children,
-    new = |arena, node| DoubleEndedIter::new(arena, arena[node].first_child, arena[node].last_child),
+    new =
+        |arena, node| DoubleEndedIter::new(arena, arena[node].first_child, arena[node].last_child),
     next = |node| node.next_sibling,
     next_back = |tail| tail.previous_sibling,
 );
